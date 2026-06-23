@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F8F5F0; /* Ivory */
+  --foreground: #111111; /* Black */
+  --primary-maroon: #7A0E1E;
+  --deep-burgundy: #5A0B17;
+  --royal-gold: #D4AF37;
+  --champagne-gold: #E8D8B5;
+}
+
+@theme {
+  --font-playfair: var(--font-playfair), serif;
+  --font-cormorant: var(--font-cormorant), serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+
+  --color-maroon: var(--primary-maroon);
+  --color-burgundy: var(--deep-burgundy);
+  --color-gold: var(--royal-gold);
+  --color-ivory: var(--background);
+  --color-champagne: var(--champagne-gold);
+  --color-emerald: #0F5132;
+  --color-ruby: #A82424;
+
+  --animate-shimmer: shimmer 2.5s infinite linear;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-gold-shine: gold-shine 4s ease infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+  }
+  @keyframes gold-shine {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-maroon);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--royal-gold);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Luxury Classes */
+.text-gold-gradient {
+  background: linear-gradient(
+    to right,
+    #D4AF37 0%,
+    #F3E5AB 25%,
+    #AA7C11 50%,
+    #F3E5AB 75%,
+    #D4AF37 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gold-shine 5s linear infinite;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #AA7C11 0%,
+    #D4AF37 50%,
+    #F3E5AB 100%
+  );
+}
+
+.bg-maroon-gradient {
+  background: linear-gradient(
+    135deg,
+    #5A0B17 0%,
+    #7A0E1E 50%,
+    #9C1C30 100%
+  );
+}
+
+.gold-border {
+  position: relative;
+}
+.gold-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  pointer-events: none;
+  transition: border 0.3s ease;
+}
+.gold-border:hover::after {
+  border: 1px solid rgba(212, 175, 55, 1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.gold-glow {
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+}
+.gold-glow:hover {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+}
+
+/* Silk Overlay Effect */
+.silk-overlay {
+  background: linear-gradient(
+    45deg,
+    rgba(90, 11, 23, 0.8) 0%,
+    rgba(122, 14, 30, 0.6) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Palace pattern background */
+.bg-palace-pattern {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Shimmer Animation Effect for loading or buttons */
+.btn-shimmer {
+  background: linear-gradient(
+    to right,
+    #7A0E1E 0%,
+    #A82424 20%,
+    #7A0E1E 40%,
+    #7A0E1E 100%
+  );
+  background-size: 200% auto;
+  animation: shimmer 3s infinite linear;
+}
+
+.btn-shimmer:hover {
+  background-position: right center;
+}
+
+/* Ripple / Sparkle particle styles */
+.gold-particle {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, #F3E5AB 0%, rgba(212, 175, 55, 0) 70%);
+  border-radius: 50%;
+}
